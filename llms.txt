@@ -1,0 +1,19 @@
+# creator-tenant-bucket-service
+
+> Java service that provisions tenant buckets, signs creator assets, and binds credential revocation to offboarding.
+
+## What this repository proves
+
+User outcome: A compact tenant lifecycle service with isolated buckets, signed delivery, processing hooks, and coupled credential retirement.
+Use case: creator-tenant-storage
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: java
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `new InfraiClient(InfraiConfig.fromEnvironment())`
+
+Infrai capabilities used: storage.bucket.create, storage.bucket.delete, storage.object.head, storage.object.list, storage.object.presign, account.keys.create, account.keys.revoke
+Runnable entry points: see README.md
+Verification sources: `src/test/java/cc/infrai/creator/CreatorTenantServiceTest.java`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
